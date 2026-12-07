@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Laboratorium Olahraga – Fakultas Ilmu Keolahragaan</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@600;700&family=Source+Sans+3:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#f7f9fc;--sf:#fff;--ink:#1d2b3a;--mut:#5b6b7b;--ln:#d8e0ea;--side:#eaf1f9;--sideink:#1d2b3a;--ac:#1f4e8c;--acink:#fff;--gr:#1b7a4f;--rd:#b3372c;--am:#8a5a00;--bl:#1f4e8c;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "Source Sans 3",system-ui,sans-serif;display:flex;min-height:100vh}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;margin:0;font-weight:700}
+h1{font-size:30px;line-height:1.2}h2{font-size:19px;margin-bottom:10px}
+aside{width:236px;background:var(--side);color:var(--sideink);padding:20px 12px;border-right:1px solid var(--ln);position:sticky;top:0;height:100vh;overflow:auto;flex:none}
+.brand{padding:0 8px 18px;border-bottom:1px solid var(--ln);margin-bottom:12px}
+.brand b{display:block;font:700 19px/1.2 "Source Serif 4",Georgia,serif;color:var(--ac)}
+.brand span{font-size:12.5px;opacity:.75}
+nav a{display:block;padding:9px 12px;border-radius:6px;color:inherit;text-decoration:none;margin-bottom:2px}
+nav a:hover{background:#dbe6f3}
+nav a.on{background:var(--ac);color:var(--acink);font-weight:600}
+nav a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--bl);outline-offset:2px}
+main{flex:1;min-width:0;padding:28px 32px 48px}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:22px;padding-bottom:12px;border-bottom:2px solid var(--ac)}
+.top p{margin:4px 0 0;color:var(--mut)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-bottom:20px}
+.st{background:var(--sf);border:1px solid var(--ln);border-radius:8px;padding:14px 16px}
+.st small{color:var(--mut)}.st b{display:block;font:700 26px/1.2 "Source Serif 4",Georgia,serif}
+.st.warn{border-left:5px solid var(--rd)}
+.box{background:var(--sf);border:1px solid var(--ln);border-radius:4px;padding:16px 18px;margin-bottom:18px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.sc{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--ln);white-space:nowrap}
+th{color:var(--ink);background:#eef3f9;font-weight:600;font-size:13px;border-top:1px solid var(--ln)}
+.tag{display:inline-block;padding:1px 9px;border-radius:99px;font-size:12.5px;font-weight:600;border:1px solid currentColor}
+.ok{color:var(--gr)}.bad{color:var(--rd)}.wait{color:var(--am)}.info{color:var(--bl)}
+button,.btn{font:inherit;font-weight:600;border:1px solid var(--ink);background:var(--sf);color:var(--ink);padding:6px 12px;border-radius:6px;cursor:pointer}
+button.p{background:var(--ac);border-color:var(--ac);color:var(--acink)}
+button.s{padding:3px 9px;font-size:13px;margin-right:4px}
+.fr{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+label{display:flex;flex-direction:column;font-size:13px;color:var(--mut);gap:3px}
+input,select{font:inherit;padding:7px 9px;border:1px solid var(--ln);border-radius:6px;background:var(--bg);color:var(--ink);min-width:130px}
+.bars{display:flex;align-items:flex-end;gap:10px;height:150px;padding-top:8px}
+.bar{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:12px;color:var(--mut)}
+.bar i{display:block;width:100%;background:var(--ac);border-radius:4px 4px 0 0;min-height:2px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.cal .h{font-size:12.5px;color:var(--mut);text-align:center}
+.cd{min-height:84px;border:1px solid var(--ln);border-radius:6px;padding:4px;font-size:12px;overflow:hidden}
+.cd.t{border:2px solid var(--ac)}.cd.o{opacity:.4}
+.cd div.ev{background:var(--bl);color:#fff;border-radius:3px;padding:0 4px;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cd div.ev.w{background:var(--am);color:#12263a}
+.empty{color:var(--mut);padding:14px 0}
+@media (max-width:820px){body{display:block}aside{width:auto;height:auto;position:sticky;top:0;z-index:5;padding:8px;display:flex;align-items:center;gap:8px;overflow-x:auto}.brand{border:0;margin:0;padding:0 8px 0 4px;flex:none}.brand span{display:none}nav{display:flex;gap:4px}nav a{white-space:nowrap;margin:0}main{padding:18px 14px 40px}.grid2{grid-template-columns:1fr}h1{font-size:28px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<aside><div class="brand"><b>Laboratorium Olahraga</b><span>Fakultas Ilmu Keolahragaan</span></div><nav id="nav"></nav></aside>
+<main id="main"></main>
+<script>
+var $=function(s){return document.querySelector(s)};
+var iso=function(n){var d=new Date();d.setDate(d.getDate()+(n||0));return d.toISOString().slice(0,10)};
+var TODAY=iso(0);
+var rp=function(n){return 'Rp'+Number(n||0).toLocaleString('id-ID')};
+var esc=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+var tgl=function(s){return s?new Date(s+'T00:00').toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'}):'–'};
+var KEY='lab-olahraga-v1';
+function seed(){return{
+alat:[{id:1,nama:'Treadmill',jml:4,kondisi:'Baik',lok:'Rak A1'},{id:2,nama:'Stopwatch digital',jml:12,kondisi:'Baik',lok:'Lemari B2'},{id:3,nama:'Bola basket',jml:10,kondisi:'Baik',lok:'Gudang 1'},{id:4,nama:'Bola voli',jml:8,kondisi:'Rusak ringan',lok:'Gudang 1'},{id:5,nama:'Spirometer',jml:2,kondisi:'Baik',lok:'Lemari C1'},{id:6,nama:'Skinfold caliper',jml:5,kondisi:'Baik',lok:'Lemari C2'},{id:7,nama:'Timbangan digital',jml:3,kondisi:'Perlu kalibrasi',lok:'Rak A3'},{id:8,nama:'Cone latihan',jml:40,kondisi:'Baik',lok:'Gudang 2'}],
+users:[{id:1,nama:'Rina Aprilia',tipe:'Mahasiswa',info:'Pendidikan Kepelatihan Olahraga'},{id:2,nama:'Dr. Hadi Santoso',tipe:'Dosen',info:'Fisiologi Olahraga'},{id:3,nama:'Wahyu Pratama',tipe:'Tendik',info:'Laboran'},{id:4,nama:'UKM Basket',tipe:'UKM',info:'Kemahasiswaan'},{id:5,nama:'Dimas Nugraha',tipe:'Mahasiswa',info:'Ilmu Keolahragaan'},{id:6,nama:'UKM Atletik',tipe:'UKM',info:'Kemahasiswaan'}],
+loans:[{id:1,alat:1,user:2,qty:1,start:iso(-3),due:iso(2),st:'Disetujui'},{id:2,alat:3,user:4,qty:6,start:iso(-9),due:iso(-2),st:'Disetujui'},{id:3,alat:5,user:1,qty:1,start:iso(1),due:iso(3),st:'Menunggu'},{id:4,alat:2,user:5,qty:4,start:iso(4),due:iso(5),st:'Menunggu'},{id:5,alat:8,user:6,qty:20,start:iso(-20),due:iso(-18),st:'Dikembalikan',ret:iso(-18)},{id:6,alat:6,user:1,qty:2,start:iso(-12),due:iso(-10),st:'Dikembalikan',ret:iso(-8)}],
+trx:[{id:1,tgl:iso(-2),ket:'Sewa treadmill, Dr. Hadi Santoso',jml:150000},{id:2,tgl:iso(-9),ket:'Sewa bola basket, UKM Basket',jml:120000},{id:3,tgl:iso(-20),ket:'Sewa cone latihan, UKM Atletik',jml:80000},{id:4,tgl:iso(-35),ket:'Uji kebugaran peserta luar',jml:600000},{id:5,tgl:iso(-62),ket:'Sewa spirometer, penelitian',jml:250000}],
+acc:[{id:1,nama:'Wahyu Pratama',email:'wahyu@fik.ac.id',role:'Admin',aktif:true},{id:2,nama:'Sari Dewi',email:'sari@fik.ac.id',role:'Laboran',aktif:true},{id:3,nama:'Dr. Hadi Santoso',email:'hadi@fik.ac.id',role:'Dosen',aktif:true}]}}
+var S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S||!S.alat)S=seed();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+var nid=function(a){return a.reduce(function(m,x){return Math.max(m,x.id)},0)+1};
+var al=function(id){return S.alat.find(function(a){return a.id==id})||{nama:'(dihapus)',jml:0}};
+var us=function(id){return S.users.find(function(u){return u.id==id})||{nama:'(dihapus)',tipe:''}};
+var dipinjam=function(id){return S.loans.filter(function(l){return l.alat==id&&l.st=='Disetujui'}).reduce(function(s,l){return s+l.qty},0)};
+var late=function(l){return l.st=='Disetujui'&&l.due<TODAY};
+var days=function(l){return Math.round((new Date(TODAY)-new Date(l.due))/864e5)};
+var opts=function(arr,val,lab){return arr.map(function(x){return'<option value="'+x.id+'">'+esc(lab(x))+'</option>'}).join('')};
+var tbl=function(h,rows,empty){return rows.length?'<div class="sc"><table><thead><tr>'+h.map(function(x){return'<th>'+x+'</th>'}).join('')+'</tr></thead><tbody>'+rows.join('')+'</tbody></table></div>':'<div class="empty">'+empty+'</div>'};
+var stTag=function(s){var c={Disetujui:'info',Menunggu:'wait',Ditolak:'bad',Dikembalikan:'ok'}[s]||'info';return'<span class="tag '+c+'">'+s+'</span>'};
+var kTag=function(k){return'<span class="tag '+(k=='Baik'?'ok':k=='Rusak ringan'||k=='Rusak'?'bad':'wait')+'">'+esc(k)+'</span>'};
+var head=function(t,p){return'<div class="top"><div><h1>'+t+'</h1><p>'+p+'</p></div></div>'};
+var VIEWS=[['dashboard','Dashboard'],['peminjaman','Peminjaman Alat'],['inventaris','Data Inventaris Alat'],['jadwal','Jadwal Penggunaan'],['pengembalian','Pengembalian Alat'],['laporan','Laporan'],['pengguna','Pengguna'],['pendapatan','Pendapatan Penyewaan'],['pengaturan','Pengaturan']];
+var cm=new Date();cm.setDate(1);var lapMode='bulanan',lapMonth=TODAY.slice(0,7),filt='Semua';
+
+var V={};
+V.dashboard=function(){
+var tersedia=S.alat.reduce(function(s,a){return s+a.jml},0),out=S.loans.filter(function(l){return l.st=='Disetujui'}).reduce(function(s,l){return s+l.qty},0);
+var tl=S.loans.filter(late).length,mn=S.loans.filter(function(l){return l.st=='Menunggu'}).length;
+var bln=TODAY.slice(0,7),inc=S.trx.filter(function(t){return t.tgl.slice(0,7)==bln}).reduce(function(s,t){return s+t.jml},0);
+var ms=[];for(var i=5;i>=0;i--){var d=new Date();d.setDate(1);d.setMonth(d.getMonth()-i);var k=d.toISOString().slice(0,7);ms.push({k:k,l:d.toLocaleDateString('id-ID',{month:'short'}),v:S.trx.filter(function(t){return t.tgl.slice(0,7)==k}).reduce(function(s,t){return s+t.jml},0)})}
+var mx=Math.max.apply(null,ms.map(function(m){return m.v}).concat([1]));
+var rec=S.loans.slice().reverse().slice(0,5).map(function(l){return'<tr><td>'+esc(us(l.user).nama)+'</td><td>'+esc(al(l.alat).nama)+' ×'+l.qty+'</td><td>'+(late(l)?'<span class="tag bad">Terlambat</span>':stTag(l.st))+'</td></tr>'});
+return head('Dashboard','Ringkasan aktivitas laboratorium hari ini, '+tgl(TODAY)+'.')+'<div class="stats"><div class="st"><small>Total unit alat</small><b>'+tersedia+'</b></div><div class="st"><small>Sedang dipinjam</small><b>'+out+'</b></div><div class="st"><small>Menunggu persetujuan</small><b>'+mn+'</b></div><div class="st'+(tl?' warn':'')+'"><small>Terlambat kembali</small><b>'+tl+'</b></div><div class="st"><small>Pendapatan bulan ini</small><b>'+rp(inc)+'</b></div></div><div class="grid2"><div class="box"><h2>Peminjaman terbaru</h2>'+tbl(['Peminjam','Alat','Status'],rec,'Belum ada peminjaman.')+'</div><div class="box"><h2>Pendapatan 6 bulan terakhir</h2><div class="bars">'+ms.map(function(m){return'<div class="bar" title="'+rp(m.v)+'">'+(m.v?Math.round(m.v/1000)+'rb':'')+'<i style="height:'+Math.round(m.v/mx*100)+'%"></i>'+m.l+'</div>'}).join('')+'</div></div></div>'};
+V.peminjaman=function(){
+var rows=S.loans.slice().reverse().map(function(l){return'<tr><td>'+esc(us(l.user).nama)+'</td><td>'+esc(al(l.alat).nama)+'</td><td>'+l.qty+'</td><td>'+tgl(l.start)+' – '+tgl(l.due)+'</td><td>'+stTag(l.st)+'</td><td>'+(l.st=='Menunggu'?'<button class="s p" data-a="setuju" data-i="'+l.id+'">Setujui</button><button class="s" data-a="tolak" data-i="'+l.id+'">Tolak</button>':'')+'</td></tr>'});
+return head('Peminjaman Alat','Ajukan peminjaman baru, lalu setujui atau tolak pengajuan yang masuk.')+'<div class="box"><h2>Ajukan peminjaman</h2><div class="fr"><label>Peminjam<select id="f-u">'+opts(S.users,0,function(u){return u.nama+' ('+u.tipe+')'})+'</select></label><label>Alat<select id="f-a">'+opts(S.alat,0,function(a){return a.nama})+'</select></label><label>Jumlah<input id="f-q" type="number" min="1" value="1" style="min-width:80px"></label><label>Tanggal pinjam<input id="f-s" type="date" value="'+TODAY+'"></label><label>Tanggal kembali<input id="f-d" type="date" value="'+iso(2)+'"></label><button class="p" data-a="ajukan">Ajukan peminjaman</button></div><div id="msg" class="bad"></div></div><div class="box"><h2>Daftar pengajuan</h2>'+tbl(['Peminjam','Alat','Jml','Periode','Status','Aksi'],rows,'Belum ada pengajuan.')+'</div>'};
+V.inventaris=function(){
+var rows=S.alat.map(function(a){var o=dipinjam(a.id);return'<tr><td>'+esc(a.nama)+'</td><td>'+a.jml+'</td><td>'+(a.jml-o)+'</td><td>'+kTag(a.kondisi)+'</td><td>'+esc(a.lok)+'</td><td><button class="s" data-a="hapusAlat" data-i="'+a.id+'">Hapus</button></td></tr>'});
+return head('Data Inventaris Alat','Nama alat, jumlah, kondisi, dan lokasi penyimpanan.')+'<div class="box"><h2>Tambah alat</h2><div class="fr"><label>Nama alat<input id="i-n"></label><label>Jumlah<input id="i-j" type="number" min="1" value="1" style="min-width:80px"></label><label>Kondisi<select id="i-k"><option>Baik</option><option>Rusak ringan</option><option>Rusak</option><option>Perlu kalibrasi</option></select></label><label>Lokasi simpan<input id="i-l"></label><button class="p" data-a="tambahAlat">Simpan alat</button></div><div id="msg" class="bad"></div></div><div class="box"><h2>Daftar alat</h2>'+tbl(['Nama alat','Jumlah','Tersedia','Kondisi','Lokasi','Aksi'],rows,'Belum ada alat.')+'</div>'};
+V.jadwal=function(){
+var y=cm.getFullYear(),m=cm.getMonth(),first=new Date(y,m,1).getDay(),dim=new Date(y,m+1,0).getDate(),c='';
+['Min','Sen','Sel','Rab','Kam','Jum','Sab'].forEach(function(d){c+='<div class="h">'+d+'</div>'});
+for(var i=0;i<first;i++)c+='<div class="cd o"></div>';
+for(var d=1;d<=dim;d++){var ds=y+'-'+String(m+1).padStart(2,'0')+'-'+String(d).padStart(2,'0');
+var ev=S.loans.filter(function(l){return(l.st=='Disetujui'||l.st=='Menunggu')&&l.start<=ds&&l.due>=ds});
+c+='<div class="cd'+(ds==TODAY?' t':'')+'"><b>'+d+'</b>'+ev.slice(0,2).map(function(l){return'<div class="ev'+(l.st=='Menunggu'?' w':'')+'" title="'+esc(us(l.user).nama)+'">'+esc(al(l.alat).nama)+'</div>'}).join('')+(ev.length>2?'<div>+'+(ev.length-2)+' lagi</div>':'')+'</div>'}
+return head('Jadwal Penggunaan','Kalender penggunaan alat. Biru: disetujui, kuning: menunggu persetujuan.')+'<div class="box"><div class="fr" style="margin-bottom:12px"><button data-a="bln" data-i="-1">Sebelumnya</button><h2 style="margin:0 8px">'+cm.toLocaleDateString('id-ID',{month:'long',year:'numeric'})+'</h2><button data-a="bln" data-i="1">Berikutnya</button></div><div class="cal">'+c+'</div></div>'};
+V.pengembalian=function(){
+var act=S.loans.filter(function(l){return l.st=='Disetujui'}).map(function(l){return'<tr><td>'+esc(us(l.user).nama)+'</td><td>'+esc(al(l.alat).nama)+' ×'+l.qty+'</td><td>'+tgl(l.due)+'</td><td>'+(late(l)?'<span class="tag bad">Terlambat '+days(l)+' hari</span>':'<span class="tag info">Dipinjam</span>')+'</td><td><button class="s p" data-a="kembali" data-i="'+l.id+'">Tandai dikembalikan</button></td></tr>'});
+var done=S.loans.filter(function(l){return l.st=='Dikembalikan'}).map(function(l){var t=l.ret>l.due;return'<tr><td>'+esc(us(l.user).nama)+'</td><td>'+esc(al(l.alat).nama)+' ×'+l.qty+'</td><td>'+tgl(l.due)+'</td><td>'+tgl(l.ret)+'</td><td>'+(t?'<span class="tag bad">Terlambat</span>':'<span class="tag ok">Tepat waktu</span>')+'</td></tr>'});
+return head('Pengembalian Alat','Pantau alat yang belum kembali dan keterlambatannya.')+'<div class="box"><h2>Belum dikembalikan</h2>'+tbl(['Peminjam','Alat','Batas kembali','Status','Aksi'],act,'Semua alat sudah kembali.')+'</div><div class="box"><h2>Riwayat pengembalian</h2>'+tbl(['Peminjam','Alat','Batas kembali','Dikembalikan','Keterangan'],done,'Belum ada riwayat.')+'</div>'};
+V.laporan=function(){
+var body='';
+if(lapMode=='bulanan'){var L=S.loans.filter(function(l){return l.start.slice(0,7)==lapMonth}),inc=S.trx.filter(function(t){return t.tgl.slice(0,7)==lapMonth}).reduce(function(s,t){return s+t.jml},0);
+body='<div class="stats"><div class="st"><small>Peminjaman</small><b>'+L.length+'</b></div><div class="st"><small>Terlambat</small><b>'+L.filter(function(l){return late(l)||(l.ret&&l.ret>l.due)}).length+'</b></div><div class="st"><small>Pendapatan</small><b>'+rp(inc)+'</b></div></div>'+tbl(['Peminjam','Alat','Jml','Periode','Status'],L.map(function(l){return'<tr><td>'+esc(us(l.user).nama)+'</td><td>'+esc(al(l.alat).nama)+'</td><td>'+l.qty+'</td><td>'+tgl(l.start)+' – '+tgl(l.due)+'</td><td>'+stTag(l.st)+'</td></tr>'}),'Tidak ada peminjaman pada bulan ini.')}
+else if(lapMode=='tahunan'){var y=lapMonth.slice(0,4),r=[];for(var m=1;m<=12;m++){var k=y+'-'+String(m).padStart(2,'0');r.push('<tr><td>'+new Date(y,m-1,1).toLocaleDateString('id-ID',{month:'long'})+'</td><td>'+S.loans.filter(function(l){return l.start.slice(0,7)==k}).length+'</td><td>'+rp(S.trx.filter(function(t){return t.tgl.slice(0,7)==k}).reduce(function(s,t){return s+t.jml},0))+'</td></tr>')}
+body=tbl(['Bulan','Peminjaman','Pendapatan'],r,'')+'<p><b>Total '+y+':</b> '+rp(S.trx.filter(function(t){return t.tgl.slice(0,4)==y}).reduce(function(s,t){return s+t.jml},0))+'</p>'}
+else{body=tbl(['Alat','Jumlah','Dipinjam','Tersedia','Kondisi','Lokasi'],S.alat.map(function(a){return'<tr><td>'+esc(a.nama)+'</td><td>'+a.jml+'</td><td>'+dipinjam(a.id)+'</td><td>'+(a.jml-dipinjam(a.id))+'</td><td>'+kTag(a.kondisi)+'</td><td>'+esc(a.lok)+'</td></tr>'}),'Belum ada alat.')}
+return head('Laporan','Laporan bulanan, tahunan, dan inventaris.')+'<div class="box"><div class="fr" style="margin-bottom:14px"><label>Jenis laporan<select id="l-m"><option value="bulanan"'+(lapMode=='bulanan'?' selected':'')+'>Bulanan</option><option value="tahunan"'+(lapMode=='tahunan'?' selected':'')+'>Tahunan</option><option value="inventaris"'+(lapMode=='inventaris'?' selected':'')+'>Inventaris</option></select></label>'+(lapMode=='inventaris'?'':'<label>Periode<input id="l-p" type="month" value="'+lapMonth+'"></label>')+'</div>'+body+'</div>'};
+V.pengguna=function(){
+var T=['Semua','Mahasiswa','Dosen','Tendik','UKM'],L=S.users.filter(function(u){return filt=='Semua'||u.tipe==filt});
+return head('Pengguna','Data mahasiswa, dosen, tenaga kependidikan, dan UKM.')+'<div class="box"><h2>Tambah pengguna</h2><div class="fr"><label>Nama<input id="u-n"></label><label>Tipe<select id="u-t">'+T.slice(1).map(function(t){return'<option>'+t+'</option>'}).join('')+'</select></label><label>Prodi / unit<input id="u-i"></label><button class="p" data-a="tambahUser">Simpan pengguna</button></div><div id="msg" class="bad"></div></div><div class="box"><div class="fr" style="margin-bottom:12px"><label>Tampilkan<select id="u-f">'+T.map(function(t){return'<option'+(t==filt?' selected':'')+'>'+t+'</option>'}).join('')+'</select></label></div>'+tbl(['Nama','Tipe','Prodi / unit','Peminjaman'],L.map(function(u){return'<tr><td>'+esc(u.nama)+'</td><td>'+u.tipe+'</td><td>'+esc(u.info)+'</td><td>'+S.loans.filter(function(l){return l.user==u.id}).length+'</td></tr>'}),'Tidak ada pengguna.')+'</div>'};
+V.pendapatan=function(){
+var tot=S.trx.reduce(function(s,t){return s+t.jml},0),bln=S.trx.filter(function(t){return t.tgl.slice(0,7)==TODAY.slice(0,7)}).reduce(function(s,t){return s+t.jml},0);
+return head('Pendapatan Penyewaan','Catat pemasukan dan transaksi penyewaan alat.')+'<div class="stats"><div class="st"><small>Bulan ini</small><b>'+rp(bln)+'</b></div><div class="st"><small>Total tercatat</small><b>'+rp(tot)+'</b></div><div class="st"><small>Jumlah transaksi</small><b>'+S.trx.length+'</b></div></div><div class="box"><h2>Catat transaksi</h2><div class="fr"><label>Tanggal<input id="t-d" type="date" value="'+TODAY+'"></label><label>Keterangan<input id="t-k" style="min-width:240px"></label><label>Jumlah (Rp)<input id="t-j" type="number" min="0" step="1000"></label><button class="p" data-a="tambahTrx">Simpan transaksi</button></div><div id="msg" class="bad"></div></div><div class="box"><h2>Riwayat transaksi</h2>'+tbl(['Tanggal','Keterangan','Jumlah',''],S.trx.slice().sort(function(a,b){return a.tgl<b.tgl?1:-1}).map(function(t){return'<tr><td>'+tgl(t.tgl)+'</td><td>'+esc(t.ket)+'</td><td>'+rp(t.jml)+'</td><td><button class="s" data-a="hapusTrx" data-i="'+t.id+'">Hapus</button></td></tr>'}),'Belum ada transaksi.')+'</div>'};
+V.pengaturan=function(){
+var R=['Admin','Laboran','Dosen','Mahasiswa'];
+return head('Pengaturan','Kelola akun dan hak akses.')+'<div class="box"><h2>Tambah akun</h2><div class="fr"><label>Nama<input id="a-n"></label><label>Email<input id="a-e" type="email"></label><label>Peran<select id="a-r">'+R.map(function(r){return'<option>'+r+'</option>'}).join('')+'</select></label><button class="p" data-a="tambahAkun">Simpan akun</button></div><div id="msg" class="bad"></div></div><div class="box"><h2>Akun</h2>'+tbl(['Nama','Email','Peran','Status'],S.acc.map(function(a){return'<tr><td>'+esc(a.nama)+'</td><td>'+esc(a.email)+'</td><td><select data-role="'+a.id+'">'+R.map(function(r){return'<option'+(r==a.role?' selected':'')+'>'+r+'</option>'}).join('')+'</select></td><td><button class="s'+(a.aktif?'':' p')+'" data-a="toggleAkun" data-i="'+a.id+'">'+(a.aktif?'Nonaktifkan':'Aktifkan')+'</button></td></tr>'}),'Belum ada akun.')+'</div><div class="box"><h2>Hak akses per peran</h2>'+tbl(['Peran','Dapat melakukan'],[['Admin','Semua modul, termasuk pengaturan akun'],['Laboran','Inventaris, persetujuan peminjaman, pengembalian, pendapatan'],['Dosen','Mengajukan peminjaman dan melihat jadwal'],['Mahasiswa','Mengajukan peminjaman dan melihat jadwal']].map(function(r){return'<tr><td>'+r[0]+'</td><td>'+r[1]+'</td></tr>'}),'')+'</div>'};
+
+var A={
+ajukan:function(){var q=+$('#f-q').value,a=al($('#f-a').value),s=$('#f-s').value,d=$('#f-d').value,m=$('#msg');
+if(!q||q<1||!s||!d)return m.textContent='Lengkapi jumlah dan tanggal peminjaman.';
+if(d<s)return m.textContent='Tanggal kembali tidak boleh sebelum tanggal pinjam.';
+if(q>a.jml-dipinjam(a.id))return m.textContent='Stok '+a.nama+' yang tersedia hanya '+(a.jml-dipinjam(a.id))+' unit.';
+S.loans.push({id:nid(S.loans),alat:a.id,user:+$('#f-u').value,qty:q,start:s,due:d,st:'Menunggu'});save();render()},
+setuju:function(i){var l=S.loans.find(function(x){return x.id==i}),a=al(l.alat);
+if(l.qty>a.jml-dipinjam(a.id)){alert&&0;return flash('Stok '+a.nama+' tidak cukup untuk disetujui.')}
+l.st='Disetujui';save();render()},
+tolak:function(i){S.loans.find(function(x){return x.id==i}).st='Ditolak';save();render()},
+kembali:function(i){var l=S.loans.find(function(x){return x.id==i});l.st='Dikembalikan';l.ret=TODAY;save();render()},
+tambahAlat:function(){var n=$('#i-n').value.trim(),j=+$('#i-j').value,l=$('#i-l').value.trim();
+if(!n||!j||!l)return $('#msg').textContent='Isi nama alat, jumlah, dan lokasi simpan.';
+S.alat.push({id:nid(S.alat),nama:n,jml:j,kondisi:$('#i-k').value,lok:l});save();render()},
+hapusAlat:function(i){if(S.loans.some(function(l){return l.alat==i&&l.st=='Disetujui'}))return flash('Alat masih dipinjam, tidak bisa dihapus.');S.alat=S.alat.filter(function(a){return a.id!=i});save();render()},
+bln:function(i){cm.setMonth(cm.getMonth()+ +i);render()},
+tambahUser:function(){var n=$('#u-n').value.trim();if(!n)return $('#msg').textContent='Isi nama pengguna.';S.users.push({id:nid(S.users),nama:n,tipe:$('#u-t').value,info:$('#u-i').value.trim()||'–'});save();render()},
+tambahTrx:function(){var k=$('#t-k').value.trim(),j=+$('#t-j').value,d=$('#t-d').value;if(!k||!j||!d)return $('#msg').textContent='Isi tanggal, keterangan, dan jumlah transaksi.';S.trx.push({id:nid(S.trx),tgl:d,ket:k,jml:j});save();render()},
+hapusTrx:function(i){S.trx=S.trx.filter(function(t){return t.id!=i});save();render()},
+tambahAkun:function(){var n=$('#a-n').value.trim(),e=$('#a-e').value.trim();if(!n||e.indexOf('@')<1)return $('#msg').textContent='Isi nama dan email yang valid.';S.acc.push({id:nid(S.acc),nama:n,email:e,role:$('#a-r').value,aktif:true});save();render()},
+toggleAkun:function(i){var a=S.acc.find(function(x){return x.id==i});a.aktif=!a.aktif;save();render()}
+};
+function flash(t){var m=$('#msg');if(m)m.textContent=t;else{var d=document.createElement('div');d.id='msg';d.className='bad';d.textContent=t;$('#main').prepend(d)}}
+document.addEventListener('click',function(e){var t=e.target.closest('[data-a]');if(t&&A[t.dataset.a])A[t.dataset.a](t.dataset.i)});
+document.addEventListener('change',function(e){var t=e.target;
+if(t.id=='l-m'){lapMode=t.value;render()}else if(t.id=='l-p'){if(t.value){lapMonth=t.value;render()}}
+else if(t.id=='u-f'){filt=t.value;render()}
+else if(t.dataset.role){S.acc.find(function(a){return a.id==t.dataset.role}).role=t.value;save()}});
+function render(){var h=(location.hash||'').slice(1);if(!V[h])h='dashboard';
+$('#nav').innerHTML=VIEWS.map(function(v){return'<a href="#'+v[0]+'"'+(v[0]==h?' class="on" aria-current="page"':'')+'>'+v[1]+'</a>'}).join('');
+$('#main').innerHTML=V[h]()}
+window.addEventListener('hashchange',function(){window.scrollTo(0,0);render()});
+render();
+</script>
+</body>
+</html>
